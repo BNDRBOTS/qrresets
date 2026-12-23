@@ -1,0 +1,1 @@
+ALTER TABLE "Resource" ADD COLUMN "adminOverride" BOOLEAN NOT NULL DEFAULT false;

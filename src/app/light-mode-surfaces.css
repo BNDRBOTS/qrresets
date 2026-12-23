@@ -1,0 +1,61 @@
+/*
+ * Light-mode surface correction only.
+ * Component structure, layout, content, behavior, data, and dark-mode values
+ * remain owned by their existing files.
+ */
+:root:not(.dark) {
+  /* Keep the existing bone page background and brand accent; strengthen the
+     neutral surface ladder so cards, controls, and overlays separate cleanly. */
+  --theme-light-card: #fffdfb;
+  --theme-light-popover: #ffffff;
+  --theme-light-secondary: #ece5df;
+  --theme-light-muted: #e7dfd8;
+  --theme-light-accent-surface: #f2ebe5;
+  --theme-light-border: #c7bbb3;
+  --theme-light-input: #bdb1aa;
+  --theme-light-sidebar: #faf7f3;
+
+  /* Remove the broad pink/purple wash from light surfaces. Brand color stays
+     available for deliberate accents such as glyphs, links, and focus states. */
+  --page-glow-primary: rgba(55, 47, 42, 0.05);
+  --page-glow-secondary: rgba(255, 53, 94, 0.025);
+  --glass-surface: rgba(255, 255, 255, 0.74);
+  --glass-surface-strong: rgba(255, 255, 255, 0.91);
+  --glass-surface-soft: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(58, 49, 44, 0.16);
+  --glass-border-neutral: transparent;
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glow-primary-soft: rgba(255, 53, 94, 0.07);
+  --glow-primary: rgba(255, 53, 94, 0.19);
+  --glow-primary-strong: rgba(255, 53, 94, 0.32);
+  --glow-secondary: rgba(181, 66, 255, 0.1);
+  --surface-shadow-color: rgba(53, 44, 39, 0.12);
+  --surface-shadow-soft-color: rgba(53, 44, 39, 0.055);
+  --shadow-surface: 0 16px 42px var(--surface-shadow-color), 0 2px 10px var(--surface-shadow-soft-color);
+  --shadow-surface-hover: 0 22px 52px rgba(53, 44, 39, 0.16), 0 0 24px rgba(255, 53, 94, 0.04);
+  --shadow-accent-soft: 0 0 0 1px rgba(58, 49, 44, 0.14), 0 9px 28px rgba(53, 44, 39, 0.07);
+  --shadow-accent-strong: 0 0 0 1px rgba(255, 53, 94, 0.28), 0 13px 36px rgba(255, 53, 94, 0.12);
+
+  /* Browse-by-category surface hierarchy. No component/layout changes. */
+  --category-tile-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(250, 247, 243, 0.995) 100%);
+  --category-tile-surface-hover: linear-gradient(180deg, #ffffff 0%, #fcf9f5 100%);
+  --category-tile-border: transparent;
+  --category-tile-border-strong: rgba(255, 53, 94, 0.3);
+  --category-tile-shadow: 0 14px 34px rgba(53, 44, 39, 0.115), 0 2px 9px rgba(53, 44, 39, 0.055);
+  --category-tile-shadow-hover: 0 18px 44px rgba(53, 44, 39, 0.15), 0 0 20px rgba(255, 53, 94, 0.04);
+  --category-icon-surface: linear-gradient(180deg, #fbf8f4 0%, #f1e9e2 100%);
+  --category-icon-border: transparent;
+  --category-icon-shadow: rgba(53, 44, 39, 0.07);
+  --category-count-surface: rgba(255, 255, 255, 0.91);
+  --category-count-border: transparent;
+  --category-meta-surface: rgba(255, 255, 255, 0.84);
+  --category-meta-border: transparent;
+}
+
+/* Sticky category rail only: use the same rendered light surface as the footer,
+   but make it opaque so scrolling resource content cannot show through it. */
+:root:not(.dark) .bndr-category-filter-bar {
+  background: color-mix(in srgb, var(--card) 30%, var(--background));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

@@ -1,0 +1,192 @@
+{
+ "note": "Evidence gathered for listings that had no checkable contact or source. The hash-pinned dataset is not edited.",
+ "notPublished": [
+  {
+   "name": "NDRN",
+   "reason": "Duplicate of National Disability Rights Network; its name is searchable there."
+  },
+  {
+   "name": "ACEs & DV Center",
+   "reason": "No organization of this name was found. Treated as a garbled ACESDV entry; searchable on the ACESDV listing."
+  },
+  {
+   "name": "Trauma",
+   "reason": "A topic word, not an organization (the source dataset calls it a concept placeholder)."
+  }
+ ],
+ "entries": [
+  {
+   "id": "cms8ta9la008somm1e5s88w2m",
+   "name": "National Association for Rights Protection and Advocacy",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "email": "narpa4rights@gmail.com",
+    "address": "P.O. Box 4751, Huntsville, AL 35815"
+   },
+   "sources": [
+    {
+     "label": "NARPA home page",
+     "url": "https://narpa.org/"
+    }
+   ]
+  },
+  {
+   "id": "cms8ta9lq009homm1eyprcv3e",
+   "name": "National Center for PTSD",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "search excerpt of the official page",
+   "set": {
+    "phoneRaw": "(802) 296-6300",
+    "phoneNormalized": "8022966300",
+    "phoneDisplay": "(802) 296-6300",
+    "email": "ncptsd@va.gov"
+   },
+   "sources": [
+    {
+     "label": "U.S. Department of Veterans Affairs, National Center for PTSD",
+     "url": "https://www.ptsd.va.gov/"
+    }
+   ]
+  },
+  {
+   "id": "cms8ta9l1008bomm11jg9es2f",
+   "name": "National Disability Rights Network",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "phoneRaw": "(202) 408-9514",
+    "phoneNormalized": "2024089514",
+    "phoneDisplay": "(202) 408-9514",
+    "address": "820 First Street NE, Suite 740, Washington, DC 20002"
+   },
+   "sources": [
+    {
+     "label": "NDRN contact page",
+     "url": "https://www.ndrn.org/contact/"
+    }
+   ],
+   "addTags": "NDRN"
+  },
+  {
+   "id": "cms8ta9lb008uomm12uztxs8x",
+   "name": "National Empowerment Center",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "search excerpt of the official page",
+   "set": {
+    "phoneRaw": "(800) 769-3728",
+    "phoneNormalized": "8007693728",
+    "phoneDisplay": "(800) 769-3728"
+   },
+   "sources": [
+    {
+     "label": "National Empowerment Center, programs and services",
+     "url": "https://power2u.org/what/"
+    }
+   ]
+  },
+  {
+   "id": "cms8ta9ls009lomm1jh454jzr",
+   "name": "Out of the Storm",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "website": "https://www.outofthestorm.website"
+   },
+   "sources": [
+    {
+     "label": "Out of the Storm home page",
+     "url": "https://www.outofthestorm.website/"
+    }
+   ]
+  },
+  {
+   "id": "cms8ta9ln009domm1xbssac8w",
+   "name": "PTSD Foundation of America",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "phoneRaw": "(877) 717-7873",
+    "phoneNormalized": "8777177873",
+    "phoneDisplay": "(877) 717-7873"
+   },
+   "sources": [
+    {
+     "label": "PTSD Foundation of America home page",
+     "url": "https://ptsdusa.org/"
+    }
+   ]
+  },
+  {
+   "id": "cms8taa1b00ptomm1ki63fg04",
+   "name": "Colorado Fathers Rights Movement (Facebook Group)",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "website": "https://www.facebook.com/groups/tfrm.us.co/",
+    "description": "Colorado state group of The Fathers’ Rights Movement, on Facebook. A community group, not a law firm or a court service."
+   },
+   "sources": [
+    {
+     "label": "The Fathers’ Rights Movement, state groups",
+     "url": "https://tfrm.org/state-groups/"
+    }
+   ]
+  },
+  {
+   "id": "cms8taa1600pjomm1fvu9d24p",
+   "name": "Brevard County FL Fathers Rights Movement (Facebook Group)",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "website": "https://www.facebook.com/groups/tfrm.us.fl/",
+    "description": "No Brevard County page was found. This links to the Florida state group of The Fathers’ Rights Movement, on Facebook. A community group, not a law firm or a court service."
+   },
+   "sources": [
+    {
+     "label": "The Fathers’ Rights Movement, state groups",
+     "url": "https://tfrm.org/state-groups/"
+    }
+   ]
+  },
+  {
+   "id": "cms8ta9uh00imomm1lx75v2y1",
+   "name": "CASS East Valley Men's Center",
+   "publish": true,
+   "checked": "2026-12-23",
+   "method": "page read",
+   "set": {
+    "website": "https://www.turnanewleaf.org/services/housing-and-shelter/east-valley-mens-center/"
+   },
+   "sources": [
+    {
+     "label": "A New Leaf, East Valley Men’s Center",
+     "url": "https://turnanewleaf.org/services/housing-and-shelter/east-valley-mens-center/"
+    }
+   ]
+  },
+  {
+   "id": "cms8ta9fn002pomm1qmtmr6pl",
+   "name": "Arizona Coalition to End Sexual and Domestic Violence (ACESDV)",
+   "publish": true,
+   "checked": null,
+   "method": "address carried from the source dataset",
+   "set": {},
+   "sources": [
+    {
+     "label": "ACESDV website",
+     "url": "https://acesdv.org"
+    }
+   ],
+   "addTags": "ACEs & DV Center"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+.dark body {
+  background-image: radial-gradient(circle at 50% 0%, var(--page-glow-primary), transparent 32rem);
+}
+
+.dark .bndr-category-filter-bar {
+  background: var(--theme-dark-card);
+  border-color: var(--glass-border);
+  box-shadow: 0 12px 28px var(--surface-shadow-soft-color);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ResourceCite only: use the available desktop width instead of forcing the
+   full utility/navigation row into the narrower 7xl container. */
+header:has(button[data-brand="resourcecite"]) > .container {
+  max-width: 96rem;
+}
+
+/* Between tablet and a true wide desktop, keep the existing compact controls
+   rather than allowing the full ResourceCite navigation row to collide. */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  header:has(button[data-brand="resourcecite"]) nav[aria-label="Primary"] {
+    display: none;
+  }
+
+  header:has(button[data-brand="resourcecite"]) > .container > div:last-child {
+    display: flex;
+  }
+}
+
+/* Acronyms stay available in the clicked resource detail dialog, but do not
+   render as a second mini-pill on the exterior resource cards. */
+.bndr-category-tile .bndr-card-acronym {
+  display: none;
+}
+
+/* Dark/blue ResourceCite only: keep the existing layered halo colors and
+   stops, but center the secondary glow so the hero reads as a controlled sphere. */
+.dark body:has(button[data-brand="resourcecite"]) .bndr-hero-halo {
+  background:
+    radial-gradient(circle at center, var(--glow-primary-strong) 0%, var(--glow-primary) 22%, var(--glow-primary-soft) 44%, transparent 72%),
+    radial-gradient(circle at center, var(--glow-secondary) 0%, transparent 52%);
+}
+
+/* Dark/blue ResourceCite only: Saved and Admin keep their controls and
+   behavior without the gray glass wrapper. */
+.dark header:has(button[data-brand="resourcecite"]) [aria-label^="Saved resources"],
+.dark header:has(button[data-brand="resourcecite"]) a[href="/admin"][data-slot="button"] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Dark/blue QR Resets hero only: the full subhead uses the same white text. */
+.dark body:has(nav[aria-label="QR Resets sections"]) #top > p:nth-of-type(2) {
+  color: var(--foreground);
+}
