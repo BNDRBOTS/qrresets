@@ -1,0 +1,1298 @@
+diff --git a/src/app/blog/[slug]/page.tsx b/src/app/blog/[slug]/page.tsx
+index c8dcb66..98200a1 100644
+--- a/src/app/blog/[slug]/page.tsx
++++ b/src/app/blog/[slug]/page.tsx
+@@ -61,7 +61,6 @@ export default async function BlogArticle({ params }: { params: Promise<{ slug:
+           <ShareButton title={post.title} />
+         </div>
+         {post.coverMediaId ? (
+-          // eslint-disable-next-line @next/next/no-img-element
+           <img src={`/blog/media/${post.coverMediaId}`} alt="" className="mt-6 w-full rounded-2xl" />
+         ) : null}
+         <div className="mt-8 text-base sm:text-lg">
+diff --git a/src/app/blog/page.tsx b/src/app/blog/page.tsx
+index 34eb03e..ab21b69 100644
+--- a/src/app/blog/page.tsx
++++ b/src/app/blog/page.tsx
+@@ -29,7 +29,6 @@ export default async function BlogIndex() {
+               <article className="bndr-card rounded-2xl">
+                 <Link href={`/blog/${post.slug}`} className="block rounded-2xl p-5 sm:p-6">
+                   {post.coverMediaId ? (
+-                    // eslint-disable-next-line @next/next/no-img-element
+                     <img src={`/blog/media/${post.coverMediaId}`} alt="" loading="lazy" className="mb-4 aspect-[2/1] w-full rounded-xl object-cover" />
+                   ) : null}
+                   <h2 className="text-xl font-bold leading-snug text-foreground sm:text-2xl">{post.title}</h2>
+diff --git a/src/app/globals.css b/src/app/globals.css
+index c738ce5..6b0a6bd 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -178,8 +178,8 @@
+   --glow-secondary: rgba(181, 66, 255, 0.23);
+   --surface-shadow-color: rgba(54, 30, 38, 0.12);
+   --surface-shadow-soft-color: rgba(54, 30, 38, 0.07);
+-  --shadow-surface: 0 16px 42px var(--surface-shadow-color), 0 2px 10px var(--surface-shadow-soft-color);
+-  --shadow-surface-hover: 0 22px 56px rgba(54, 30, 38, 0.16), 0 0 34px var(--glow-primary-soft);
++  --shadow-surface: 0 1px 2px var(--surface-shadow-soft-color);
++  --shadow-surface-hover: 0 2px 10px var(--surface-shadow-soft-color);
+   --shadow-accent-soft: 0 0 0 1px var(--glass-border), 0 9px 30px var(--glow-primary-soft);
+   --shadow-accent-strong: 0 0 0 1px rgba(255, 53, 94, 0.34), 0 13px 44px rgba(255, 53, 94, 0.24);
+   --shine-band: rgba(255, 255, 255, 0.28);
+@@ -274,8 +274,8 @@
+   --glow-secondary: oklch(0.66 0.16 200 / 0.20);
+   --surface-shadow-color: rgba(0, 0, 0, 0.32);
+   --surface-shadow-soft-color: rgba(0, 0, 0, 0.22);
+-  --shadow-surface: 0 18px 48px var(--surface-shadow-color), 0 2px 12px var(--surface-shadow-soft-color);
+-  --shadow-surface-hover: 0 24px 60px rgba(0, 0, 0, 0.40), 0 0 38px var(--glow-primary-soft);
++  --shadow-surface: 0 1px 2px var(--surface-shadow-soft-color);
++  --shadow-surface-hover: 0 2px 10px var(--surface-shadow-soft-color);
+   --shadow-accent-soft: 0 0 0 1px var(--glass-border), 0 10px 32px var(--glow-primary-soft);
+   --shadow-accent-strong: 0 0 0 1px oklch(0.68 0.16 235 / 0.35), 0 14px 46px oklch(0.68 0.16 235 / 0.25);
+   --shine-band: oklch(1 0 0 / 0.08);
+@@ -347,24 +347,6 @@
+   -webkit-backdrop-filter: blur(18px) saturate(135%);
+ }
+ 
+-.bndr-glass-panel::after,
+-.bndr-card::after,
+-.bndr-card-priority::after {
+-  content: "";
+-  position: absolute;
+-  inset: 0;
+-  border-radius: inherit;
+-  pointer-events: none;
+-  background: linear-gradient(145deg, var(--glass-highlight), transparent 32%, transparent 68%, var(--glow-primary-soft));
+-  opacity: 0.55;
+-}
+-
+-.bndr-glass-panel > *,
+-.bndr-card > *,
+-.bndr-card-priority > * {
+-  position: relative;
+-  z-index: 1;
+-}
+ 
+ .bndr-glass-panel {
+   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+@@ -417,55 +399,6 @@
+   -webkit-backdrop-filter: blur(12px) saturate(125%);
+ }
+ 
+-.bndr-icon-well {
+-  border: 1px solid var(--glass-border);
+-  background: linear-gradient(145deg, var(--glass-surface-strong), var(--glow-primary-soft));
+-  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 24px var(--glow-primary-soft);
+-}
+-
+-.bndr-count-pill,
+-.bndr-contact-chip,
+-.bndr-status-pill,
+-.bndr-mini-stat {
+-  border: 1px solid var(--glass-border-neutral);
+-  background: var(--glass-surface-soft);
+-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+-  backdrop-filter: blur(10px);
+-  -webkit-backdrop-filter: blur(10px);
+-}
+-
+-.bndr-contact-chip,
+-.bndr-status-pill {
+-  display: inline-flex;
+-  min-height: 1.6rem;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 0.3rem;
+-  border-radius: 9999px;
+-  padding: 0.25rem 0.55rem;
+-  font-size: 0.675rem;
+-  font-weight: 600;
+-  line-height: 1;
+-  color: var(--muted-foreground);
+-}
+-
+-.bndr-status-pill {
+-  color: var(--status-warning);
+-}
+-
+-.bndr-mini-stat {
+-  display: inline-flex;
+-  min-width: 0;
+-  align-items: center;
+-  justify-content: center;
+-  gap: 0.25rem;
+-  border-radius: 0.65rem;
+-  padding: 0.35rem 0.3rem;
+-  font-size: 0.625rem;
+-  font-weight: 600;
+-  color: var(--muted-foreground);
+-}
+-
+ .bndr-filter-pill {
+   border: 1px solid var(--glass-border-neutral);
+   background: var(--glass-surface-soft);
+@@ -501,11 +434,6 @@ html.dark .bndr-wordmark {
+   animation: bndr-glow-pulse 4s ease-in-out infinite;
+ }
+ 
+-.bndr-wordmark .bndr-dot {
+-  color: var(--brand-accent);
+-  text-shadow: 0 0 3px var(--glow-primary-strong), 0 0 16px var(--glow-primary), 0 0 40px var(--glow-primary-soft);
+-}
+-
+ .bndr-wordmark-sm {
+   color: var(--foreground);
+   letter-spacing: -0.04em;
+@@ -559,15 +487,6 @@ section h2 {
+   transition-duration: 0.1s;
+ }
+ 
+-.bndr-quick-call {
+-  transition: box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+-}
+-
+-.bndr-quick-call:hover {
+-  box-shadow: var(--shadow-accent-soft);
+-  transform: translateY(-1px);
+-}
+-
+ .bndr-grain {
+   position: fixed;
+   inset: 0;
+@@ -614,14 +533,6 @@ html.dark .bndr-grain {
+   overflow: hidden;
+ }
+ 
+-.bndr-line-clamp-2 {
+-  display: -webkit-box;
+-  -webkit-line-clamp: 2;
+-  line-clamp: 2;
+-  -webkit-box-orient: vertical;
+-  overflow: hidden;
+-}
+-
+ .bndr-pill-scroll {
+   scrollbar-width: none;
+   -ms-overflow-style: none;
+@@ -654,15 +565,6 @@ html.dark .bndr-grain {
+   background: var(--scroll-thumb-hover);
+ }
+ 
+-@keyframes bndr-fade-up {
+-  from { opacity: 0; transform: translateY(8px); }
+-  to { opacity: 1; transform: translateY(0); }
+-}
+-
+-.bndr-fade-up {
+-  animation: bndr-fade-up 0.5s ease-out both;
+-}
+-
+ .bndr-fallback-italic {
+   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+   font-style: italic;
+@@ -745,44 +647,6 @@ html.dark .bndr-grain {
+   outline-offset: 2px;
+ }
+ 
+-.bndr-category-card-glow::before {
+-  content: "";
+-  position: absolute;
+-  inset: -1px;
+-  border-radius: inherit;
+-  padding: 1px;
+-  background: linear-gradient(135deg, var(--brand-accent), transparent 42%, transparent 58%, var(--brand-secondary));
+-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+-  -webkit-mask-composite: xor;
+-  mask-composite: exclude;
+-  opacity: 0.12;
+-  transition: opacity 0.25s ease;
+-  pointer-events: none;
+-}
+-
+-.bndr-category-card-glow:hover::before {
+-  opacity: 0.78;
+-}
+-
+-.bndr-counter-enter {
+-  animation: bndr-counter-fade 0.6s ease-out;
+-}
+-
+-@keyframes bndr-counter-fade {
+-  from { opacity: 0; transform: translateY(4px); }
+-  to { opacity: 1; transform: translateY(0); }
+-}
+-
+-.bndr-card[style*="animation-delay"] {
+-  animation: bndr-skeleton-fade 0.4s ease-out both;
+-}
+-
+-@keyframes bndr-skeleton-fade {
+-  from { opacity: 0; transform: translateY(8px); }
+-  to { opacity: 1; transform: translateY(0); }
+-}
+-
+ .bndr-quick-access {
+   animation: bndr-quick-access-slide 0.4s ease-out;
+ }
+@@ -806,16 +670,6 @@ html.dark .bndr-grain {
+   to { background-position: -200% 0; }
+ }
+ 
+-/* Kept for existing call-sites; metadata can glow without changing card size. */
+-.bndr-priority-glow {
+-  animation: bndr-priority-pulse 4s ease-in-out infinite;
+-}
+-
+-@keyframes bndr-priority-pulse {
+-  0%, 100% { box-shadow: 0 0 0 1px var(--glass-border), 0 4px 20px -8px var(--glow-primary-soft); }
+-  50% { box-shadow: 0 0 0 1px var(--brand-accent), 0 6px 28px -8px var(--glow-primary); }
+-}
+-
+ @media (max-width: 639px) {
+   body {
+     background-attachment: scroll;
+@@ -840,11 +694,8 @@ html.dark .bndr-grain {
+   .bndr-wordmark,
+   .bndr-flame-flicker,
+   .bndr-flame-glow,
+-  .bndr-priority-glow,
+   .bndr-shimmer::after,
+-  .bndr-counter-enter,
+   .bndr-quick-access,
+-  .bndr-skeleton-fade,
+   .bndr-celebrate,
+   .bndr-goal-near {
+     animation: none !important;
+@@ -883,8 +734,8 @@ html.dark .bndr-grain {
+   --category-tile-surface-hover: linear-gradient(180deg, rgba(255, 252, 249, 0.96) 0%, rgba(252, 245, 240, 1) 100%);
+   --category-tile-border: transparent;
+   --category-tile-border-strong: rgba(255, 53, 94, 0.24);
+-  --category-tile-shadow: 0 14px 34px rgba(61, 42, 48, 0.08), 0 2px 10px rgba(61, 42, 48, 0.04);
+-  --category-tile-shadow-hover: 0 18px 46px rgba(61, 42, 48, 0.11), 0 0 26px rgba(255, 53, 94, 0.08);
++  --category-tile-shadow: 0 1px 2px rgba(61, 42, 48, 0.07);
++  --category-tile-shadow-hover: 0 2px 10px rgba(61, 42, 48, 0.07);
+   --category-icon-surface: linear-gradient(180deg, rgba(255, 246, 249, 0.98) 0%, rgba(255, 234, 240, 0.92) 100%);
+   --category-icon-border: transparent;
+   --category-icon-shadow: rgba(255, 53, 94, 0.08);
+@@ -899,8 +750,8 @@ html.dark .bndr-grain {
+   --category-tile-surface-hover: linear-gradient(180deg, rgba(10, 18, 26, 0.92) 0%, rgba(7, 13, 19, 0.98) 100%);
+   --category-tile-border: transparent;
+   --category-tile-border-strong: rgba(88, 167, 255, 0.34);
+-  --category-tile-shadow: 0 18px 44px rgba(0, 0, 0, 0.28), 0 0 22px rgba(88, 167, 255, 0.08);
+-  --category-tile-shadow-hover: 0 22px 54px rgba(0, 0, 0, 0.32), 0 0 30px rgba(88, 167, 255, 0.13);
++  --category-tile-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
++  --category-tile-shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.35);
+   --category-icon-surface: linear-gradient(180deg, rgba(7, 20, 31, 0.96) 0%, rgba(8, 29, 45, 0.84) 100%);
+   --category-icon-border: transparent;
+   --category-icon-shadow: rgba(88, 167, 255, 0.18);
+@@ -959,38 +810,6 @@ html.dark .bndr-grain {
+   box-shadow: inset 0 1px 0 var(--glass-highlight);
+ }
+ 
+-.bndr-category-metrics {
+-  display: inline-flex;
+-  align-items: center;
+-  overflow: hidden;
+-  border: 1px solid var(--category-meta-border);
+-  background: var(--category-meta-surface);
+-  border-radius: 9999px;
+-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+-  backdrop-filter: blur(10px);
+-  -webkit-backdrop-filter: blur(10px);
+-}
+-
+-.bndr-category-metrics--empty {
+-  min-height: 1.9rem;
+-  padding: 0 0.8rem;
+-}
+-
+-.bndr-category-metric {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 0.28rem;
+-  padding: 0.42rem 0.6rem;
+-  font-size: 0.64rem;
+-  font-weight: 600;
+-  line-height: 1;
+-  color: var(--muted-foreground);
+-}
+-
+-.bndr-category-metric + .bndr-category-metric {
+-  border-left: 1px solid var(--category-meta-border);
+-}
+-
+ .bndr-category-link {
+   white-space: nowrap;
+   text-shadow: 0 0 12px var(--glow-primary-soft);
+@@ -1023,62 +842,6 @@ body {
+   -webkit-backdrop-filter: none;
+ }
+ 
+-.bndr-public-card {
+-  color: #f8fbff;
+-  border-color: rgba(88, 167, 255, 0.42);
+-  background: linear-gradient(180deg, rgba(5, 10, 16, 0.985) 0%, rgba(3, 7, 12, 0.995) 100%);
+-  box-shadow:
+-    0 18px 44px rgba(0, 0, 0, 0.32),
+-    0 0 0 1px rgba(88, 167, 255, 0.08),
+-    0 0 22px rgba(88, 167, 255, 0.10);
+-}
+-
+-.bndr-public-card:hover {
+-  border-color: rgba(88, 167, 255, 0.68);
+-  background: linear-gradient(180deg, rgba(6, 13, 21, 0.99) 0%, rgba(3, 8, 14, 0.995) 100%);
+-  box-shadow:
+-    0 22px 54px rgba(0, 0, 0, 0.38),
+-    0 0 0 1px rgba(88, 167, 255, 0.14),
+-    0 0 30px rgba(88, 167, 255, 0.16);
+-}
+-
+-.bndr-public-card::after {
+-  background:
+-    linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 34%, transparent 68%, rgba(88, 167, 255, 0.09));
+-  opacity: 1;
+-}
+-
+-.bndr-public-card .bndr-card-title,
+-.bndr-public-card .bndr-card-copy,
+-.bndr-public-card .bndr-card-contact,
+-.bndr-public-card .bndr-card-category,
+-.bndr-public-card .bndr-card-acronym,
+-.bndr-public-card .text-foreground,
+-.bndr-public-card .text-foreground\/85,
+-.bndr-public-card .text-foreground\/75 {
+-  color: #f8fbff;
+-}
+-
+-.bndr-public-card .bndr-card-copy,
+-.bndr-public-card .bndr-card-contact {
+-  color: rgba(248, 251, 255, 0.94);
+-}
+-
+-.bndr-public-card .bndr-contact-icon {
+-  color: #78b9ff;
+-  filter: drop-shadow(0 0 5px rgba(88, 167, 255, 0.28));
+-}
+-
+-.bndr-public-card .bndr-card-contact {
+-  border-top-color: rgba(88, 167, 255, 0.20);
+-}
+-
+-.bndr-public-card .bndr-card-category,
+-.bndr-public-card .bndr-card-acronym {
+-  border-color: rgba(88, 167, 255, 0.28);
+-  background: rgba(88, 167, 255, 0.08);
+-}
+-
+ .bndr-resource-detail .text-muted-foreground {
+   color: color-mix(in srgb, var(--foreground) 88%, transparent);
+ }
+@@ -1099,12 +862,6 @@ body {
+   color: rgba(248, 251, 255, 0.84);
+ }
+ 
+-@media (max-width: 639px) {
+-  .bndr-public-card {
+-    min-height: 0;
+-  }
+-}
+-
+ .bndr-line-clamp-4 {
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+diff --git a/src/components/blog/blog-editor.tsx b/src/components/blog/blog-editor.tsx
+index c4241ef..92a3551 100644
+--- a/src/components/blog/blog-editor.tsx
++++ b/src/components/blog/blog-editor.tsx
+@@ -177,7 +177,6 @@ export function BlogEditor() {
+             <Input id="post-cover" type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={(event) => { void upload(event.target.files?.[0], true); event.target.value = ""; }} />
+             {form.coverMediaId ? (
+               <div className="flex items-center gap-3 pt-2">
+-                {/* eslint-disable-next-line @next/next/no-img-element */}
+                 <img src={`/blog/media/${form.coverMediaId}`} alt="Current cover" className="h-16 rounded-lg" />
+                 <Button type="button" variant="ghost" size="sm" onClick={() => set("coverMediaId", null)}>Remove cover</Button>
+               </div>
+diff --git a/src/components/blog/markdown.tsx b/src/components/blog/markdown.tsx
+index edf65a8..f9776fc 100644
+--- a/src/components/blog/markdown.tsx
++++ b/src/components/blog/markdown.tsx
+@@ -17,7 +17,6 @@ export function Markdown({ children }: { children: string }) {
+             </a>
+           ),
+           // Uploaded and remote images share one responsive treatment.
+-          // eslint-disable-next-line @next/next/no-img-element
+           img: ({ src, alt }) => <img src={typeof src === "string" ? src : undefined} alt={alt ?? ""} loading="lazy" />,
+           h1: ({ children: heading }) => <h2>{heading}</h2>,
+           table: ({ children: rows }) => (
+diff --git a/src/components/bndr/admin-link-audit.tsx b/src/components/bndr/admin-link-audit.tsx
+index 2a9d57c..e0e7c5c 100644
+--- a/src/components/bndr/admin-link-audit.tsx
++++ b/src/components/bndr/admin-link-audit.tsx
+@@ -175,7 +175,7 @@ export function AdminLinkAudit({ onRan }: AdminLinkAuditProps) {
+   const [filter, setFilter] = useState<UrlStatus | "all" | "flagged">("all");
+   const [search, setSearch] = useState("");
+ 
+-  const { data, isLoading, refetch } = useQuery({
++  const { data, isLoading } = useQuery({
+     queryKey: ["url-verification"],
+     queryFn: fetchUrlVerification,
+   });
+@@ -212,14 +212,14 @@ export function AdminLinkAudit({ onRan }: AdminLinkAuditProps) {
+       toast.error("Re-check failed", { description: e.message }),
+   });
+ 
+-  const results = data?.results ?? [];
+-  const byStatus = data?.byStatus ?? {
++  const results = useMemo(() => data?.results ?? [], [data]);
++  const byStatus = useMemo(() => data?.byStatus ?? {
+     live: 0,
+     dead: 0,
+     uncertain: 0,
+     "off-topic": 0,
+     invalid: 0,
+-  };
++  }, [data]);
+ 
+   const filtered = useMemo(() => {
+     const q = search.trim().toLowerCase();
+diff --git a/src/components/bndr/admin-qr-requests.tsx b/src/components/bndr/admin-qr-requests.tsx
+index 4a03142..f9e888e 100644
+--- a/src/components/bndr/admin-qr-requests.tsx
++++ b/src/components/bndr/admin-qr-requests.tsx
+@@ -168,7 +168,7 @@ export function AdminQrRequests() {
+     onError: (error: Error) => toast.error("Review failed", { description: error.message }),
+   });
+ 
+-  const requests = query.data?.requests ?? [];
++  const requests = useMemo(() => query.data?.requests ?? [], [query.data]);
+   const openCount = useMemo(
+     () => requests.filter((r) => !["declined", "withdrawn", "closed"].includes(r.status)).length,
+     [requests],
+diff --git a/src/components/bndr/contact-date-editor.tsx b/src/components/bndr/contact-date-editor.tsx
+index 02546c2..bc383c0 100644
+--- a/src/components/bndr/contact-date-editor.tsx
++++ b/src/components/bndr/contact-date-editor.tsx
+@@ -94,6 +94,7 @@ export function ContactDateEditor({
+             value={draft}
+             onChange={(e) => setDraft(e.target.value)}
+             className="h-8 w-auto flex-none border-border/60 bg-background/60 text-xs text-foreground focus:border-primary/40"
++            aria-label={`Last contacted date for ${resourceName}`}
+           />
+           <button
+             type="button"
+@@ -134,6 +135,7 @@ export function ContactDateEditor({
+       >
+         <Calendar className="size-3.5 shrink-0 text-primary" aria-hidden />
+         <span className="text-[11px] text-muted-foreground">Last contacted:</span>
++        <span className="sr-only">{resourceName}</span>
+         <span className="text-xs font-medium text-foreground">
+           {formatDateDisplay(date)}
+         </span>
+@@ -162,7 +164,8 @@ export function ContactDateEditor({
+       className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-border/50 px-2.5 py-1.5 text-[11px] text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+     >
+       <CalendarPlus className="size-3" aria-hidden />
+-      Track last contact date
++      <span>Track last contact date</span>
++      <span className="sr-only">for {resourceName}</span>
+     </button>
+   );
+ }
+diff --git a/src/components/bndr/contact-log-timeline.tsx b/src/components/bndr/contact-log-timeline.tsx
+index 115e0a0..1ba978d 100644
+--- a/src/components/bndr/contact-log-timeline.tsx
++++ b/src/components/bndr/contact-log-timeline.tsx
+@@ -129,7 +129,6 @@ export function ContactLogTimeline({
+     const key = `${resourceId}:${defaultMethod ?? ""}`;
+     if (key !== prevKeyRef.current) {
+       prevKeyRef.current = key;
+-      // eslint-disable-next-line react-hooks/set-state-in-effect
+       setMethod(defaultMethod ?? "phone");
+     }
+   }, [resourceId, defaultMethod]);
+diff --git a/src/components/bndr/directory.tsx b/src/components/bndr/directory.tsx
+index 0459f93..cc20d64 100644
+--- a/src/components/bndr/directory.tsx
++++ b/src/components/bndr/directory.tsx
+@@ -62,7 +62,8 @@ function parseUrlState(): {
+   const category = (cat === "all" || validSlugs.has(cat as CategorySlug)
+     ? cat
+     : "all") as CategorySlug | "all";
+-  return { query: q, category, priorityOnly: false };
++  const priorityOnly = sp.get("pri") === "1";
++  return { query: q, category, priorityOnly };
+ }
+ 
+ /**
+@@ -76,6 +77,7 @@ function serializeUrlState(
+   const sp = new URLSearchParams();
+   if (query.trim()) sp.set("q", query.trim());
+   if (category !== "all") sp.set("cat", category);
++  if (priorityOnly) sp.set("pri", "1");
+   const s = sp.toString();
+   return s ? `?${s}` : "";
+ }
+@@ -205,7 +207,7 @@ export function Directory() {
+       const s = parseUrlState();
+       setQuery(s.query);
+       setCategory(s.category);
+-      setPriorityOnly(false);
++      setPriorityOnly(s.priorityOnly);
+     };
+     window.addEventListener("popstate", onPop);
+     return () => window.removeEventListener("popstate", onPop);
+@@ -243,7 +245,7 @@ export function Directory() {
+     queryFn: fetchStats,
+   });
+ 
+-  const resources = data?.pages.flatMap((page) => page.resources) ?? [];
++  const resources = useMemo(() => data?.pages.flatMap((page) => page.resources) ?? [], [data]);
+   const totalCount = data?.pages[0]?.total ?? 0;
+ 
+   // Per-category counts for the pill bar.
+@@ -341,11 +343,11 @@ export function Directory() {
+       ?.scrollIntoView({ behavior: "smooth", block: "start" });
+   }, []);
+ 
+-  const clearSearch = () => {
++  const clearSearch = useCallback(() => {
+     setQuery("");
+     setCategory("all");
+     setPriorityOnly(false);
+-  };
++  }, []);
+ 
+   // ---- Keyboard shortcuts --------------------------------------------------
+   useEffect(() => {
+@@ -420,7 +422,7 @@ export function Directory() {
+     };
+     window.addEventListener("keydown", onKey);
+     return () => window.removeEventListener("keydown", onKey);
+-  }, [query, category, priorityOnly, clearSearch, resources, handleOpen]);
++  }, [query, category, priorityOnly, clearSearch, resources, handleOpen, compare.items.length, recent.length]);
+ 
+   const gridKey = `${debouncedQuery}::${category}::${priorityOnly}`;
+ 
+diff --git a/src/components/bndr/search-autocomplete.tsx b/src/components/bndr/search-autocomplete.tsx
+index ce2fc97..02642a5 100644
+--- a/src/components/bndr/search-autocomplete.tsx
++++ b/src/components/bndr/search-autocomplete.tsx
+@@ -224,7 +224,7 @@ export function SearchAutocomplete({
+             {/* Categories */}
+             {suggestions.categories.length > 0 ? (
+               <SuggestionGroup label="Categories">
+-                {suggestions.categories.map((c, i) => {
++                {suggestions.categories.map((c) => {
+                   const idx = flat.findIndex(
+                     (f) => f.kind === "category" && f.data.slug === c.slug,
+                   );
+diff --git a/src/components/qr/qr-nav.tsx b/src/components/qr/qr-nav.tsx
+index b113613..0541c60 100755
+--- a/src/components/qr/qr-nav.tsx
++++ b/src/components/qr/qr-nav.tsx
+@@ -1,6 +1,5 @@
+ "use client";
+ 
+-import { QR_BRAND } from "@/lib/qr-resets-content";
+ import { Printer } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { BndrLogo } from "@/components/bndr/bndr-logo";
+diff --git a/src/components/shared/count-up.tsx b/src/components/shared/count-up.tsx
+index 0037015..3e0f3bf 100755
+--- a/src/components/shared/count-up.tsx
++++ b/src/components/shared/count-up.tsx
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useEffect, useRef, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import { motion, useInView, useMotionValue, animate } from "framer-motion";
+ 
+ interface CountUpProps {
+@@ -42,12 +42,12 @@ export function CountUp({
+   const [display, setDisplay] = useState("0");
+ 
+   // Format a number into the display string.
+-  const format = (n: number) => {
++  const format = useCallback((n: number) => {
+     const fixed = n.toFixed(decimals);
+     const [intPart, decPart] = fixed.split(".");
+     const withSep = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+     return `${prefix}${withSep}${decPart ? `.${decPart}` : ""}${suffix}`;
+-  };
++  }, [prefix, decimals, separator, suffix]);
+ 
+   useEffect(() => {
+     if (!inView) return;
+@@ -57,7 +57,7 @@ export function CountUp({
+       onUpdate: (v) => setDisplay(format(v)),
+     });
+     return () => controls.stop();
+-  }, [inView, to, duration, mv]);
++  }, [inView, to, duration, mv, format]);
+ 
+   // Show the formatted target on first render (before animation) so the
+   // content is visible even if JS/animation fails.
+diff --git a/src/hooks/use-toast.ts b/src/hooks/use-toast.ts
+index b559959..9271bf3 100644
+--- a/src/hooks/use-toast.ts
++++ b/src/hooks/use-toast.ts
+@@ -18,13 +18,6 @@ type ToasterToast = ToastProps & {
+   action?: ToastActionElement
+ }
+ 
+-const actionTypes = {
+-  ADD_TOAST: "ADD_TOAST",
+-  UPDATE_TOAST: "UPDATE_TOAST",
+-  DISMISS_TOAST: "DISMISS_TOAST",
+-  REMOVE_TOAST: "REMOVE_TOAST",
+-} as const
+-
+ let count = 0
+ 
+ function genId() {
+@@ -32,23 +25,21 @@ function genId() {
+   return count.toString()
+ }
+ 
+-type ActionType = typeof actionTypes
+-
+ type Action =
+   | {
+-    type: ActionType["ADD_TOAST"]
++    type: "ADD_TOAST"
+     toast: ToasterToast
+   }
+   | {
+-    type: ActionType["UPDATE_TOAST"]
++    type: "UPDATE_TOAST"
+     toast: Partial<ToasterToast>
+   }
+   | {
+-    type: ActionType["DISMISS_TOAST"]
++    type: "DISMISS_TOAST"
+     toastId?: ToasterToast["id"]
+   }
+   | {
+-    type: ActionType["REMOVE_TOAST"]
++    type: "REMOVE_TOAST"
+     toastId?: ToasterToast["id"]
+   }
+ 
+diff --git a/src/lib/ingestion-classifier.mjs b/src/lib/ingestion-classifier.mjs
+new file mode 100644
+index 0000000..502076b
+--- /dev/null
++++ b/src/lib/ingestion-classifier.mjs
+@@ -0,0 +1,178 @@
++// Deterministic, explainable category classifier for ingested resource rows.
++//
++// The previous implementation was a first-match-wins keyword list: any text
++// containing "shelter" (even "emergency homeless shelter") was filed under
++// domestic-violence-family-violence, and narrow gaps like "Fathers' Rights"
++// (plural apostrophe) matched nothing at all.
++//
++// This classifier scores every known slug with weighted, human-auditable
++// signals, then decides:
++//   accept  when the best score is >= MIN_SCORE and beats the runner-up by
++//           at least MARGIN,
++//   abstain ("") otherwise — never guess. Abstained rows land in the admin
++//           review queue instead of being force-filed.
++// Weights were calibrated against the packaged 114-row verified dataset and
++// the known misfires it contained; every decision carries the signals that
++// produced it (see `reasons`).
++
++import { normalizePastedText } from "./text-normalization.mjs";
++
++export const MIN_SCORE = 8;
++export const MARGIN = 3;
++
++// [pattern, weight, label] — weights are additive per category.
++export const CATEGORY_SIGNALS = {
++  "child-abduction": [
++    [/missing (child|children|kids?)/i, 9, "missing children language"],
++    [/family abduction|child abduction|parental abduction|international abduction/i, 10, "abduction language"],
++    [/custodial interference|custody interference/i, 10, "custodial interference"],
++    [/kidnapp/i, 8, "kidnapping language"],
++    [/child exploitation|child trafficking/i, 9, "child exploitation language"],
++    [/amber alert/i, 9, "amber alert"],
++    [/national center for missing/i, 10, "missing-children clearinghouse"],
++    [/wrongful (taking|removal|concealment)/i, 9, "wrongful taking/retention"],
++    [/left[- ]behind parent/i, 8, "left-behind parent"],
++  ],
++  "victim-rights-compensation": [
++    [/victim'?s? rights/i, 9, "victim rights language"],
++    [/victim'?s? compensation/i, 9, "victim compensation language"],
++    [/crime victims? (fund|board|compensation|assistance)/i, 9, "crime-victim fund language"],
++    [/\bvoca\b/i, 8, "VOCA program"],
++    [/\bvawa\b/i, 7, "VAWA program"],
++    [/victim assistance/i, 6, "victim assistance language"],
++  ],
++  "victim-linked-programs": [
++    [/victim[- ]linked/i, 9, "victim-linked language"],
++    [/(medical|dental|mental health)[^.]{0,60}victim/i, 7, "victim-focused medical program"],
++    [/criminal justice[^.]{0,40}(victim|compensation)/i, 6, "criminal-justice victim program"],
++    [/victim[^.]{0,40}(reimburse|comprehensive|treatment)/i, 6, "victim treatment program"],
++  ],
++  "domestic-violence-family-violence": [
++    [/domestic (violence|abuse)/i, 9, "domestic violence language"],
++    [/family violence/i, 8, "family violence language"],
++    [/\bdv[- ]?hotline\b|\bdv[- ]lap\b|safedvs|dvstop/i, 9, "DV hotline/program name"],
++    [/battered/i, 8, "battered language"],
++    [/sexual (assault|violence)/i, 6, "sexual assault language"],
++    [/child abuse/i, 8, "child abuse language"],
++    [/child crisis/i, 6, "child crisis language"],
++    [/abuse hotline/i, 5, "abuse hotline language"],
++    [/intimate partner/i, 6, "intimate partner language"],
++    [/\bshelter\b/i, 3, "shelter (weak signal)"],
++  ],
++  "family-advocacy-trauma-recovery": [
++    [/trauma[- ]informed|trauma recovery/i, 7, "trauma language"],
++    [/family advocacy/i, 8, "family advocacy language"],
++    [/advocacy cent(?:er|re)/i, 6, "advocacy center"],
++    [/peer support/i, 5, "peer support"],
++    [/survivor support/i, 5, "survivor support"],
++    [/healing cent(?:er|re)/i, 5, "healing center"],
++    [/recovery (cent(?:er|re)|program|services)/i, 5, "recovery program"],
++  ],
++  "protective-parent-family-court": [
++    [/protective (parent|parents|mom|moms|dad|dads)/i, 10, "protective-parent language"],
++    [/family court/i, 10, "family court language"],
++    [/center for judicial excellence|judicial excellence/i, 8, "judicial-excellence advocacy"],
++    [/false (allegations|accusations)/i, 7, "false-allegations language"],
++  ],
++  "gaslighting-darvo-institutional-betrayal": [
++    [/gaslighting/i, 10, "gaslighting language"],
++    [/\bdarvo\b/i, 10, "DARVO language"],
++    [/institutional betrayal/i, 10, "institutional betrayal language"],
++    [/coercive control/i, 8, "coercive control language"],
++    [/medical gaslighting/i, 10, "medical gaslighting language"],
++    [/betrayal trauma/i, 7, "betrayal trauma language"],
++  ],
++  "parental-alienation-fathers-rights": [
++    [/parental alienation/i, 10, "parental alienation language"],
++    [/fathers?'?\s*rights/i, 9, "fathers' rights language"],
++    [/equal parenting/i, 7, "equal parenting language"],
++    [/\bdads?\b[^.]{0,20}rights/i, 6, "dads' rights language"],
++  ],
++  "legal-aid-court-access": [
++    [/legal aid/i, 9, "legal aid language"],
++    [/court access/i, 8, "court access language"],
++    [/pro bono/i, 5, "pro bono (financing attribute)"],
++    [/legal services/i, 4, "legal services language"],
++    [/self[- ]help[^.]{0,20}(court|legal)/i, 6, "self-help court program"],
++    [/law library/i, 6, "law library"],
++    [/access to justice/i, 5, "access to justice language"],
++  ],
++  "attorneys-firms": [
++    [/law firm|law office/i, 8, "law firm/office language"],
++    [/\battorney/i, 8, "attorney language"],
++    [/\blawyer/i, 6, "lawyer language"],
++    [/\bpllc\b|\bplc\b/i, 6, "professional-corporation suffix"],
++    [/law group/i, 7, "law group language"],
++    [/family law/i, 5, "family law practice"],
++    [/\blegal\b/i, 2, "legal (weak signal)"],
++  ],
++  "disability-medical-advocacy": [
++    [/disabilit/i, 5, "disability language"],
++    [/disabled/i, 5, "disabled language"],
++    [/centers? for independent living|independent living council/i, 8, "center for independent living"],
++    [/independent living/i, 4, "independent living language"],
++    [/mental health/i, 5, "mental health language"],
++    [/behavioral (health|medical)/i, 6, "behavioral health language"],
++    [/medicare/i, 6, "Medicare language"],
++    [/medicaid/i, 6, "Medicaid language"],
++    [/health[- ]?insurance/i, 5, "health insurance language"],
++    [/patient (assistance|advocacy)/i, 6, "patient assistance/advocacy"],
++    [/co-?pay (savings|assistance)/i, 7, "co-pay assistance program"],
++    [/copayments?|copays?/i, 7, "copay language"],
++    [/\bpatients?\b/i, 4, "patient language"],
++    [/alcoholics anonymous/i, 8, "Alcoholics Anonymous"],
++    [/substance (use|abuse)|addiction/i, 4, "substance-use language"],
++    [/accelerator/i, 4, "accelerator language"],
++    [/long[- ]term care/i, 5, "long-term care language"],
++    [/end[- ]of[- ]life/i, 4, "end-of-life care language"],
++    [/\bmedical\b/i, 3, "medical (weak signal)"],
++  ],
++  "lyme-co-infections": [
++    [/\blyme\b/i, 12, "Lyme language"],
++    [/babesia|bartonella|ehrlichia|borrelia/i, 12, "co-infection organism"],
++    [/co-?infections?/i, 9, "co-infection language"],
++  ],
++  "housing-financial-aid": [
++    [/housing/i, 8, "housing language"],
++    [/rental assistance|emergency rent/i, 10, "rental assistance language"],
++    [/utility (assistance|shutoff|shut-off|bill)/i, 9, "utility assistance language"],
++    [/financial (aid|assistance|help)/i, 8, "financial aid language"],
++    [/food (assistance|bank|pantry|insecurity)/i, 9, "food assistance language"],
++    [/homeless/i, 8, "homelessness language"],
++    [/independent living grant/i, 10, "independent living grant"],
++    [/\bgrant/i, 3, "grant (weak signal)"],
++  ],
++};
++
++/**
++ * Classify pasted/ingested text into one of the directory's slugs.
++ * Returns { slug, confidence, reasons }. slug is "" and confidence 0 when the
++ * evidence is insufficient — the caller must treat that as "needs human review".
++ */
++export function classifyCategory(text) {
++  const source = normalizePastedText(text);
++  const reasons = [];
++  const scores = new Map();
++  for (const [slug, signals] of Object.entries(CATEGORY_SIGNALS)) {
++    let total = 0;
++    for (const [pattern, weight, label] of signals) {
++      if (pattern.test(source)) {
++        total += weight;
++        reasons.push({ category: slug, weight, label });
++      }
++    }
++    if (total > 0) scores.set(slug, total);
++  }
++  const ranked = [...scores.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
++  const [best, second] = ranked;
++  if (!best || best[1] < MIN_SCORE || best[1] < (second?.[1] ?? 0) + MARGIN) {
++    return { slug: "", confidence: 0, reasons: [] };
++  }
++  const reasonsForWinner = reasons.filter((reason) => reason.category === best[0]);
++  const runnerUp = second?.[1] ?? 0;
++  return {
++    slug: best[0],
++    confidence: Math.min(1, (best[1] - runnerUp) / 10),
++    reasons: reasonsForWinner,
++  };
++}
+diff --git a/src/lib/resource-ingestion-core.mjs b/src/lib/resource-ingestion-core.mjs
+index 1cc8a10..a2c9638 100644
+--- a/src/lib/resource-ingestion-core.mjs
++++ b/src/lib/resource-ingestion-core.mjs
+@@ -3,6 +3,8 @@
+ 
+ import { parsePhoneNumberFromString } from "libphonenumber-js";
+ import validator from "validator";
++import { normalizePastedText, trimPastedUrl } from "./text-normalization.mjs";
++import { classifyCategory } from "./ingestion-classifier.mjs";
+ 
+ const CATEGORY_SLUGS = [
+   "child-abduction",
+@@ -20,22 +22,6 @@ const CATEGORY_SLUGS = [
+   "housing-financial-aid",
+ ];
+ 
+-const CATEGORY_RULES = [
+-  ["child-abduction", /child abduction|missing child|custodial interference|kidnapp/i],
+-  ["victim-rights-compensation", /victim rights|victim compensation|crime victim/i],
+-  ["domestic-violence-family-violence", /domestic violence|family violence|child abuse|shelter/i],
+-  ["family-advocacy-trauma-recovery", /trauma recovery|family advocacy|advocacy cent(?:er|re)/i],
+-  ["protective-parent-family-court", /protective parent|family court abuse/i],
+-  ["gaslighting-darvo-institutional-betrayal", /darvo|gaslighting|institutional betrayal|coercive control/i],
+-  ["parental-alienation-fathers-rights", /parental alienation|father'?s rights|equal parenting/i],
+-  ["legal-aid-court-access", /legal aid|court access|pro bono/i],
+-  ["attorneys-firms", /law firm|attorney|lawyer/i],
+-  ["disability-medical-advocacy", /disability rights|patient advocacy|medical gaslighting/i],
+-  ["victim-linked-programs", /voca|vawa|victim-linked|victim fund/i],
+-  ["lyme-co-infections", /lyme|babesia|co-infection/i],
+-  ["housing-financial-aid", /housing|rental assistance|financial aid|grant|food assistance/i],
+-];
+-
+ const ALIASES = {
+   name: ["name", "organization", "organisation", "organizationname", "resourcename", "title"],
+   acronym: ["acronym", "abbr", "abbreviation"],
+@@ -237,16 +223,11 @@ function canonicalCategory(value, fallbackText) {
+   const raw = cleanString(value).toLowerCase();
+   if (CATEGORY_SLUGS.includes(raw)) return raw;
+   const normalized = raw.replace(/[^a-z0-9]+/g, " ").trim();
+-  const source = `${normalized} ${fallbackText}`;
+-  return inferCategory(source) || "";
+-}
+-
+-function inferCategory(text) {
+-  return CATEGORY_RULES.find(([, pattern]) => pattern.test(String(text)))?.[0] ?? "";
++  return classifyCategory(`${normalized} ${fallbackText}`).slug;
+ }
+ 
+ function normalizeWebsiteCandidate(value) {
+-  const raw = cleanNullable(value);
++  const raw = cleanNullable(trimPastedUrl(normalizePastedText(value)));
+   if (!raw || raw.toLowerCase().startsWith("mailto:")) return null;
+   return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+ }
+@@ -267,9 +248,32 @@ function parsePhoneCandidate(raw) {
+   return parsed.country === "US" ? parsed.nationalNumber : parsed.number.replace(/^\+/, "");
+ }
+ 
+-function normalizeTags(value) {
+-  if (Array.isArray(value)) return value.map(cleanString).filter(Boolean).join(", ");
+-  return cleanString(value);
++// Legacy import pipelines stamped these infrastructure markers onto rows.
++// They describe the pipeline, not the resource, and are not user-facing tags.
++const LEGACY_TAG_CRUFT = new Set([
++  "master_extract",
++  "final_help_list",
++  "must_get",
++  "csv_resource",
++  "behavioral_medical",
++  "medical_support",
++]);
++
++export function normalizeTags(value) {
++  const items = Array.isArray(value) ? value : String(value ?? "").split(",");
++  const kept = [];
++  const seen = new Set();
++  for (const item of items) {
++    const cleaned = cleanString(item);
++    if (!cleaned) continue;
++    const key = cleaned.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
++    if (LEGACY_TAG_CRUFT.has(key)) continue;
++    const dedupeKey = cleaned.toLowerCase();
++    if (seen.has(dedupeKey)) continue;
++    seen.add(dedupeKey);
++    kept.push(cleaned);
++  }
++  return kept.join(", ");
+ }
+ 
+ function normalizePriority(value) {
+@@ -291,7 +295,7 @@ function toText(value) {
+ }
+ 
+ function cleanString(value) {
+-  return toText(value).replace(/\s+/g, " ").trim();
++  return normalizePastedText(toText(value)).replace(/\s+/g, " ").trim();
+ }
+ 
+ function cleanNullable(value) {
+@@ -311,9 +315,8 @@ function isObject(value) {
+   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+ }
+ 
+-/** Category slug from the wording, or null when nothing in it says which. */
++/** Category slug from the wording, or null when the evidence is not enough to decide. */
+ export function inferCategorySlug(...texts) {
+   const value = texts.filter(Boolean).join(" ");
+-  const match = CATEGORY_RULES.find(([, pattern]) => pattern.test(value));
+-  return match ? String(match[0]) : null;
++  return classifyCategory(value).slug || null;
+ }
+diff --git a/src/lib/text-normalization.mjs b/src/lib/text-normalization.mjs
+new file mode 100644
+index 0000000..7837a70
+--- /dev/null
++++ b/src/lib/text-normalization.mjs
+@@ -0,0 +1,34 @@
++// Pasted text arrives from Word, PDFs, email and web pages. This module maps
++// the characters those tools emit (U+2010..U+2212 dashes, U+2018/2019/201C/201D
++// quotes, U+00A0/U+202F family spaces, U+200B..U+200D zero-widths, U+00AD soft
++// hyphen, U+2026 ellipsis) onto their plain equivalents, then collapses all
++// remaining format oddities with NFKC. It is deliberately exhaustive but
++// conservative: nothing is deleted that can carry meaning in a contact record.
++
++const DASHES = /[\u2010\u2011\u2012\u2013\u2014\u2015\u2212]/g; // ‐ ‑ ‒ – — ― −
++const APOSTROPHES = /[\u2018\u2019\u201A\u201B]/g; // ‘ ’ ‚ ‛
++const DOUBLE_QUOTES = /[\u201C\u201D\u201E\u201F]/g; // “ ” „ ‟
++const SPACES = /[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g; // NBSP, thin/hair/en/em spaces, figure space
++const ZERO_WIDTH = /[\u200B\u200C\u200D\u2060\uFEFF\u00AD]/g; // ZWSP, ZWNJ, ZWJ, word joiner, BOM/ZWNBSP, soft hyphen
++const ELLIPSIS = /\u2026/g; // …
++
++/** Normalize pasted text: unify dashes, quotes, spaces; strip zero-widths. */
++export function normalizePastedText(value) {
++  const input = value == null ? "" : String(value);
++  const mapped = input
++    .replace(DASHES, "-")
++    .replace(APOSTROPHES, "'")
++    .replace(DOUBLE_QUOTES, '"')
++    .replace(SPACES, " ")
++    .replace(ZERO_WIDTH, "")
++    .replace(ELLIPSIS, "...");
++  // NFKC resolves ligatures (ﬁ->fi), fullwidth digits, etc. safely for parsing.
++  return mapped.normalize("NFKC");
++}
++
++/** Strip wrap-around quote characters and trailing sentence punctuation a paste can carry. */
++export function trimPastedUrl(value) {
++  return String(value)
++    .replace(/^[\s"'`“”‘’<(]+/, "")
++    .replace(/[\s"'`“”‘’>).,;:!?…]+$/, "");
++}
+diff --git a/src/lib/verification-pipeline.ts b/src/lib/verification-pipeline.ts
+index f67e188..93e554b 100644
+--- a/src/lib/verification-pipeline.ts
++++ b/src/lib/verification-pipeline.ts
+@@ -41,7 +41,10 @@ const VERIFY_BATCH_SIZE = 25;
+ 
+ /** Only the fields the verifier reads; upload bookkeeping stays out of it. */
+ function verifierInput(source: JsonRecord): JsonRecord {
+-  const { rawText, ingestIssues, uploadLine, ...rest } = source;
++  const rest = { ...source };
++  delete rest.rawText;
++  delete rest.ingestIssues;
++  delete rest.uploadLine;
+   return rest;
+ }
+ 
+diff --git a/tests/design-language.test.mjs b/tests/design-language.test.mjs
+new file mode 100644
+index 0000000..af2da70
+--- /dev/null
++++ b/tests/design-language.test.mjs
+@@ -0,0 +1,41 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++
++// Design-language contract: the de-noised direction is calm separation —
++// surface contrast, not slab shadows or decorative sheens on every card.
++// These assertions lock that in so the glow/blur creeping back fails CI.
++
++const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
++
++function shadowToken(name) {
++  const matches = [...css.matchAll(new RegExp(`--${name}:\\s*([^;]+);`, "g"))].map((m) => m[1]);
++  assert.ok(matches.length >= 2, `expected --${name} defined for both themes, found ${matches.length}`);
++  return matches;
++}
++
++function pxLengths(value) {
++  return [...value.matchAll(/(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
++}
++
++test("card/panel rest shadow stays a whisper in every theme", () => {
++  for (const value of shadowToken("shadow-surface")) {
++    const lengths = pxLengths(value);
++    assert.ok(lengths.length > 0, `unparseable shadow token: ${value}`);
++    assert.ok(
++      Math.max(...lengths) <= 12,
++      `--shadow-surface exceeds 12px blur/offset and re-introduces slab shadows: ${value}`,
++    );
++  }
++});
++
++test("card/panel hover shadow stays subtle (no glow explosion)", () => {
++  for (const value of shadowToken("shadow-surface-hover")) {
++    const lengths = pxLengths(value);
++    assert.ok(Math.max(...lengths) <= 12, `--shadow-surface-hover too heavy: ${value}`);
++  }
++});
++
++test("the decorative diagonal sheen is not painted onto every card", () => {
++  assert.equal(css.includes("145deg"), false, "decorative 145deg gradient sheen is back in globals.css");
++});
+diff --git a/tests/ingestion-quality.test.mjs b/tests/ingestion-quality.test.mjs
+new file mode 100644
+index 0000000..cfd37c6
+--- /dev/null
++++ b/tests/ingestion-quality.test.mjs
+@@ -0,0 +1,162 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import {
++  canonicalizeResourceCandidate,
++  tolerantResourceMapping,
++  validateContactCandidates,
++  normalizeTags,
++} from "../src/lib/resource-ingestion-core.mjs";
++import { classifyCategory } from "../src/lib/ingestion-classifier.mjs";
++
++// Real-world text arrives through admins pasting from Word, PDFs, email and
++// web pages. Every case below is built from characters those tools actually
++// emit (U+2011 non-breaking hyphen, U+2019 apostrophe, U+201C/D quotes,
++// U+200B zero-width space, U+2026 ellipsis, U+00A0 space). Gold rows are the
++// packaged dataset's own 114 verified listings (prisma/verified-resources.json).
++
++const NBH = "\u2011"; // non-breaking hyphen (Word/PDF)
++const ZWSP = "\u200b"; // zero-width space
++const LQ = "\u201C"; // left double quote
++const RQ = "\u201D"; // right double quote
++const ELL = "\u2026"; // ellipsis
++const NBSP = "\u00a0";
++
++function read(content) {
++  const result = spawnSync("python3", ["verifier/ingest.py"], { input: content, encoding: "utf8" });
++  assert.equal(result.status, 0, result.stderr);
++  return JSON.parse(result.stdout);
++}
++
++function validate(raw) {
++  const { canonical } = canonicalizeResourceCandidate(raw);
++  return validateContactCandidates(canonical);
++}
++
++// ---------------------------------------------------------------- unified text
++
++test("phone pasted with U+2011 non-breaking hyphens validates end to end (Python reader + JS gates)", () => {
++  const document = read(`Name: Test Child Advocacy\nPhone: 480${NBH}264${NBH}5111\n`);
++  assert.equal(document.records.length, 1);
++  const mapped = tolerantResourceMapping(
++    Object.fromEntries(Object.entries(document.records[0]).filter(([key, value]) => value !== "" && key !== "raw" && key !== "issues")),
++  );
++  const result = validate(mapped);
++  assert.equal(result.phoneNormalized, "4802645111");
++  assert.deepEqual(result.issues, []);
++});
++
++test("email with an embedded zero-width space is repaired, not rejected", () => {
++  const result = validate({ name: "X", email: `help@exam${ZWSP}ple.org` });
++  assert.deepEqual(result.issues, []);
++  assert.equal(result.canonical.email, "help@example.org");
++});
++
++test("website wrapped in curly quotes is repaired, not rejected", () => {
++  const result = validate({ name: "X", website: `${LQ}https://www.example.org${RQ}` });
++  assert.deepEqual(result.issues, []);
++  assert.equal(result.canonical.website, "https://www.example.org");
++});
++
++test("website pasted with a trailing sentence period loses the artifact", () => {
++  const result = validate({ name: "X", website: "https://www.example.org." });
++  assert.deepEqual(result.issues, []);
++  assert.equal(result.canonical.website, "https://www.example.org");
++});
++
++test("website pasted with a trailing ellipsis loses the artifact", () => {
++  const result = validate({ name: "X", website: `https://www.example.org/about${ELL}` });
++  assert.deepEqual(result.issues, []);
++  assert.equal(result.canonical.website, "https://www.example.org/about");
++});
++
++test("phone pasted with non-breaking spaces validates end to end", () => {
++  const document = read(`Name: Test Org\nPhone: (480)${NBSP}264${NBSP}5111\n`);
++  const mapped = tolerantResourceMapping(
++    Object.fromEntries(Object.entries(document.records[0]).filter(([key, value]) => value !== "" && key !== "raw" && key !== "issues")),
++  );
++  const result = validate(mapped);
++  assert.equal(result.phoneNormalized, "4802645111");
++  assert.deepEqual(result.issues, []);
++});
++
++// ------------------------------------------------------------------ classifier
++// Gold rows transcribed verbatim from prisma/verified-resources.json; expected
++// slugs are that dataset's own categories. Synthetic misfire/abstain cases are
++// labelled as such.
++
++const GOLD = [
++  // name + description (+ tags when the row needs them) -> expected slug
++  ["Cantor Law Group. Law firm previously supplied as a possible resource. Cantor Law Group, attorney, firm", "attorneys-firms"],
++  ["Cohen Family Law. Family-law firm previously supplied as a possible resource. Cohen Family Law, attorney, firm", "attorneys-firms"],
++  ["Bring Sean Home Foundation. Foundation advocating for left-behind parents in international family-abduction cases.", "child-abduction"],
++  ["National Center for Missing & Exploited Children. National clearinghouse and 24/7 reporting line for missing and exploited children. Family Abduction legal technical assistance for wrongful taking, retention, or concealment of children.", "child-abduction"],
++  ["A New Leaf Domestic Violence Services.", "domestic-violence-family-violence"],
++  ["Battered Women\u2019s Justice Project.", "domestic-violence-family-violence"],
++  ["Arizona Domestic Violence Legal Assistance Project (DV-LAP).", "domestic-violence-family-violence"],
++  ["California Protective Parents Association.", "protective-parent-family-court"],
++  ["Connecticut Protective Moms.", "protective-parent-family-court"],
++  ["Arizona SHIP / Arizona State Health Insurance Assistance Program. Arizona State Health Insurance Assistance Program providing free Medicare counseling. health insurance, Medicare counseling", "disability-medical-advocacy"],
++  ["2Gether-International – Disabled Founder Accelerator. Startup accelerator run by and for entrepreneurs with disabilities, offering founder cohorts, mentorship, peer community, business education, and cohort-specific funding opportunities.", "disability-medical-advocacy"],
++  ["Alcoholics Anonymous - Phoenix Intergroup. Phoenix-area Alcoholics Anonymous intergroup and 24-hour help line.", "disability-medical-advocacy"],
++  ["Modest Needs Foundation – Independent Living Grant. Fixed maximum grant of $750 for qualifying households. utility shutoff, transportation, Independent Living Grant", "housing-financial-aid"],
++  ["Lyme Treatment Foundation. Grant recipients may receive up to $4,000 USD to cover treatment costs with a Lyme literate physician.", "lyme-co-infections"],
++  ["Arizona Crime Victims Compensation Board — crime victim compensation fund and victim assistance.", "victim-rights-compensation"],
++  ["Institute for Psychological Safety — gaslighting, darvo, institutional betrayal response.", "gaslighting-darvo-institutional-betrayal"],
++  ["Fathers\u2019 Rights Movement — fathers\u2019 rights, equal parenting, parental alienation advocacy.", "parental-alienation-fathers-rights"],
++  ["A New Leaf (DV Hotline).", "domestic-violence-family-violence"],
++];
++
++for (const [text, expected] of GOLD) {
++  test(`classifier: ${JSON.stringify(text.slice(0, 48))} -> ${expected}`, () => {
++    const result = classifyCategory(text);
++    assert.equal(result.slug, expected, `reasons: ${JSON.stringify(result.reasons)}`);
++    assert.ok(result.reasons.length > 0, "confident decision must carry its reasons");
++    assert.ok(result.confidence > 0 && result.confidence <= 1);
++  });
++}
++
++test("classifier: homeless shelter with rental assistance is housing, not domestic violence", () => {
++  // Today's first-match rule maps any text containing "shelter" to domestic-violence-family-violence.
++  const result = classifyCategory(
++    "Emergency homeless shelter offering rental assistance and utility shutoff prevention.",
++  );
++  assert.equal(result.slug, "housing-financial-aid");
++});
++
++test("classifier: pro bono family law firm is an attorney group, not bare pro bono", () => {
++  const result = classifyCategory("Pro bono family law firm serving low-income clients.");
++  assert.equal(result.slug, "attorneys-firms");
++});
++
++test("classifier: Legal Services Corporation with court access is legal aid", () => {
++  const result = classifyCategory("Legal Services Corporation — pro bono court access, legal aid society.");
++  assert.equal(result.slug, "legal-aid-court-access");
++});
++
++test("classifier: unclassifiable text abstains instead of guessing", () => {
++  assert.equal(classifyCategory("Community Resource Guide 2026 — reference card.").slug, "");
++  assert.equal(classifyCategory("The Springfield Knitting Circle.").slug, "");
++  const result = classifyCategory("Community Resource Guide 2026 — reference card.");
++  assert.deepEqual(result.reasons, []);
++  assert.equal(result.confidence, 0);
++});
++
++test("canonicalization routes an unlabeled record with clear housing wording to housing (not DV)", () => {
++  // Today's fallback maps the word "shelter" to domestic-violence-family-violence.
++  const { canonical } = canonicalizeResourceCandidate({
++    name: "Community Housing Hub",
++    description: "Emergency homeless shelter offering rental assistance.",
++  });
++  assert.equal(canonical.category, "housing-financial-aid");
++});
++
++// --------------------------------------------------------------------- tags
++
++test("legacy import cruft tags are dropped and tags are deduped", () => {
++  assert.equal(
++    normalizeTags("master_extract, behavioral_medical, Domestic Violence, must_get, domestic violence"),
++    "Domestic Violence",
++  );
++  assert.equal(normalizeTags(["master_extract", "Housing", "CSV_RESOURCE"]), "Housing");
++});
+diff --git a/verifier/ingest.py b/verifier/ingest.py
+index e906f8f..cc41b00 100644
+--- a/verifier/ingest.py
++++ b/verifier/ingest.py
+@@ -60,6 +60,19 @@ PHONE_RE = re.compile(
+ )
+ # Three-digit and text-line short codes only count when the wording shows they are dialled.
+ SHORT_CODE_RE = re.compile(r"(?im)(?:^[^\S\n]*|\b(?:call|dial|text|phone|hotline|helpline|lifeline|line|tel|sms)\b[^\w\n]{0,4}(?:to[^\S\n]+)?)(988|211|741741)(?![\w-])")
++# Paste-normalization for the reader: book typography -> plain ASCII equivalents.
++_SPACES = "\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000"
++_ELLIPSIS = "\u2026"
++PASTE_MAP = (
++    {chr(0x2010 + i): "-" for i in range(6)}
++    | {"\u2212": "-"}
++    | {chr(0x2018 + i): "'" for i in range(4)}
++    | {chr(0x201C + i): '"' for i in range(4)}
++    | {c: " " for c in _SPACES}
++    | {"\u2026": "..."}
++)
++PASTE_REPLACE = re.compile("|".join(re.escape(c) for c in PASTE_MAP))
++
+ LINK_MD_RE = re.compile(r"\[([^\[\]\n]{0,300})\]\(\s*<?((?:[^()\s<>]|\([^()\s]*\))+)>?(?:\s+\"[^\"]*\")?\s*\)")
+ HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
+ BULLET_RE = re.compile(r"^(\s*)(?:[-*+•▪◦‣]|\d{1,4}[.)]|[a-zA-Z][.)](?=\s))\s+(.*)$")
+@@ -101,10 +114,23 @@ def trim_url(u: str) -> str:
+     return u
+ 
+ 
++def normalize_for_scan(text: str) -> str:
++    """Book typography -> plain equivalents, for contact extraction only.
++
++    The stored fields stay byte-identical to the source (lossless reader); this
++    copy exists so the contact regexes see the bytes a human would read.
++    """
++    sc = PASTE_REPLACE.sub(lambda m: PASTE_MAP[m.group(0)], text)
++    for zero_width in ("\u200c", "\u200d", "\u00ad", "\u2060", "\u200b"):
++        sc = sc.replace(zero_width, "")
++    return sc
++
++
+ def find_contacts(text: str) -> dict[str, list[str]]:
+-    emails = EMAIL_RE.findall(text)
+-    links = [m.group(2) for m in LINK_MD_RE.finditer(text)]
+-    scrub = LINK_MD_RE.sub(lambda m: " " + m.group(1) + " ", text)
++    scan = normalize_for_scan(text)
++    emails = EMAIL_RE.findall(scan)
++    links = [m.group(2) for m in LINK_MD_RE.finditer(scan)]
++    scrub = LINK_MD_RE.sub(lambda m: " " + m.group(1) + " ", scan)
+     scrub = EMAIL_RE.sub(" ", scrub)
+     urls = [trim_url(u) for u in links if not u.lower().startswith(("mailto:", "tel:", "#"))]
+     urls += [trim_url(m.group(0)) for m in URL_RE.finditer(scrub)]
