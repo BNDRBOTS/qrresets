@@ -1,0 +1,62 @@
+name: Release gates
+
+on:
+  push:
+    branches: [arena/dbf27fb6-qr-resets]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      ADMIN_EMAIL: ci-admin@example.test
+      ADMIN_PASSWORD: Ci-Only-Passw0rd!${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r verifier/requirements.txt
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint
+      - run: npm run test:contracts
+      - run: npm run test:ingestion
+      - run: npm run verify:release
+      - if: always()
+        run: cat RELEASE_VERIFICATION.json
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t qr-resets .
+      - name: Boot, health check, restart on the same volume
+        run: |
+          docker volume create data
+          docker run -d --name app -p 8080:8080 -v data:/data \
+            -e PORT=8080 -e BNDR_DATA_DIR=/data \
+            -e ADMIN_EMAIL=ci-admin@example.test -e ADMIN_PASSWORD='Ci-Only-Passw0rd!2026' \
+            -e NEXTAUTH_URL=http://localhost:8080 qr-resets
+          wait_ready() {
+            for i in $(seq 1 60); do
+              curl -fsS http://localhost:8080/api/health && return 0
+              sleep 2
+            done
+            docker logs app; return 1
+          }
+          wait_ready
+          curl -fsS http://localhost:8080/api/stats
+          docker restart app
+          wait_ready
+          docker logs app 2>&1 | grep "already bootstrapped"

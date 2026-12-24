@@ -1,0 +1,403 @@
+// BNDR. Resource Directory + QR Resets — default Railway-local SQLite backend.
+// The database file is created at runtime on the attached Railway volume.
+// No external database is required for the public directory, QR requests, or admin tools.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Resource {
+  id                String   @id @default(cuid())
+  name              String
+  acronym           String?
+  description       String?
+  category          String
+  sourceCategory    String?
+  subcategory       String?
+  phoneRaw          String?
+  phoneNormalized   String?
+  phoneDisplay      String?
+  email             String?
+  address           String?
+  website           String?
+  tags              String   @default("")
+  priority          Int      @default(0)
+  verified          Boolean  @default(false)
+  published         Boolean  @default(false)
+  // Admin decision to show a card that has not passed verification.
+  adminOverride     Boolean  @default(false)
+  sourceNote        String?
+  piipassAt         DateTime? 
+  piipassNotes      String?
+  sourceDatasetHash String?
+  sourceRow         Int?
+  createdAt         DateTime @default(now()) 
+  updatedAt         DateTime @updatedAt 
+
+  auditLogs              AuditLog[]
+  urlVerificationResults UrlVerificationResult[]
+  verificationResults    VerificationResult[]
+
+  @@index([category])
+  @@index([priority])
+  @@index([acronym])
+  @@index([published])
+  @@index([verified])
+  @@index([updatedAt])
+  @@index([sourceDatasetHash])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  resourceId String?
+  actor      String   @default("system")
+  summary    String
+  details    String?
+  createdAt  DateTime @default(now()) 
+
+  resource Resource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+
+  @@index([action])
+  @@index([resourceId])
+  @@index([createdAt])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now()) 
+  updatedAt   DateTime @updatedAt 
+
+  @@index([sortOrder])
+}
+
+model RateLimitAttempt {
+  id        String   @id @default(cuid())
+  key       String
+  namespace String
+  expiresAt DateTime 
+  createdAt DateTime @default(now()) 
+
+  @@index([key, expiresAt])
+  @@index([namespace, expiresAt])
+}
+
+
+model AdminCredential {
+  id                      String   @id
+  email                   String   @unique
+  passwordHash            String
+  recoveryKeyHash         String?
+  credentialVersion       Int      @default(1)
+  bootstrappedAt          DateTime @default(now())
+  passwordUpdatedAt       DateTime @default(now())
+  recoveryKeyConfiguredAt DateTime?
+  updatedAt               DateTime @updatedAt
+}
+
+model PendingResource {
+  id        String   @id @default(cuid())
+  name      String
+  reason    String
+  website   String?
+  phone     String?
+  sources   Json?
+  notes     String?
+  createdAt DateTime @default(now()) 
+  updatedAt DateTime @updatedAt 
+
+  @@index([reason])
+  @@index([createdAt])
+}
+
+model UrlVerificationRun {
+  id         String   @id @default(cuid())
+  total      Int
+  verified   Int
+  durationMs Int
+  ranAt      DateTime @default(now()) 
+
+  results UrlVerificationResult[]
+
+  @@index([ranAt])
+}
+
+model UrlVerificationResult {
+  id             String   @id @default(cuid())
+  runId          String
+  resourceId     String
+  name           String
+  website        String
+  status         String
+  statusCode     Int?
+  finalUrl       String?
+  note           String
+  offTopicReason String?
+  durationMs     Int
+  checkedAt      DateTime 
+
+  run      UrlVerificationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  resource Resource           @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, resourceId])
+  @@index([resourceId])
+  @@index([status])
+  @@index([checkedAt])
+}
+
+model DatasetImport {
+  id          String   @id @default(cuid())
+  datasetHash String   @unique
+  filename    String
+  rowCount    Int
+  mode        String   @default("replace")
+  appliedAt   DateTime @default(now()) 
+
+  @@index([appliedAt])
+}
+
+// QR Resets — PostgreSQL persistence baseline.
+// Browser clients never connect to these tables directly; all writes flow
+// through validated Next.js server routes using the database-owner connection.
+model QrResetRequest {
+  id               String   @id @default(cuid())
+  displayName      String?
+  contactMethod    String?
+  contactDetails   String?
+  location         String?
+  situation        String?
+  urgentProblem    String?
+  blockers         String?
+  proposedHelp     String?
+  unwantedSupport  String?
+  deadline         String?
+  alreadyWorking   String?
+  currentHelp      String?
+  planPreference   String?
+  documentsNote    String?
+  consentRequired  Json
+  consentOptional  Json?
+  status           String   @default("received")
+  createdAt        DateTime @default(now()) 
+  updatedAt        DateTime @updatedAt 
+
+  reviews QrRequestReview[]
+  reset   QrResetCase?
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model QrRequestReview {
+  id         String   @id @default(cuid())
+  requestId  String
+  stage      Int      @default(1)
+  decision   String
+  reasonCode String?
+  notes      String?
+  actor      String   @default("system")
+  createdAt  DateTime @default(now()) 
+
+  request QrResetRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@index([stage])
+  @@index([decision])
+}
+
+model QrResetCase {
+  id            String   @id @default(cuid())
+  requestId     String   @unique
+  status        String   @default("planning")
+  approvedCents Int?
+  fundedCents   Int      @default(0)
+  plan          Json?
+  activatedAt   DateTime? 
+  closedAt      DateTime? 
+  createdAt     DateTime @default(now()) 
+  updatedAt     DateTime @updatedAt 
+
+  request   QrResetRequest    @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  donations QrDonationEvent[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model QrDonationEvent {
+  id               String   @id @default(cuid())
+  processor        String   @default("stripe")
+  processorEventId String   @unique
+  checkoutId       String?
+  amountCents      Int
+  currency         String   @default("usd")
+  recurring        Boolean  @default(false)
+  status           String
+  resetCaseId      String?
+  metadata         Json?
+  occurredAt       DateTime 
+  createdAt        DateTime @default(now()) 
+
+  resetCase QrResetCase? @relation(fields: [resetCaseId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([resetCaseId])
+  @@index([occurredAt])
+}
+
+
+// Resource verification pipeline — verifier-v4 result persistence.
+// Runs, per-record results, and field-level issues are server-owned review
+// state. Candidate payloads live here until the publication gate admits them.
+model VerificationRun {
+  id              String    @id @default(cuid())
+  origin          String
+  status          String    @default("queued")
+  actor           String    @default("system")
+  claimedBy       String?
+  heartbeatAt     DateTime?
+  attempts        Int       @default(0)
+  nextAttemptAt   DateTime?
+  verifierVersion String?
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+  inputHashes     Json?
+  settings        Json?
+  summary         Json?
+  error           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  results VerificationResult[]
+
+  @@index([status])
+  @@index([origin])
+  @@index([createdAt])
+  @@index([heartbeatAt])
+}
+
+model VerificationResult {
+  id                  String    @id @default(cuid())
+  runId               String
+  recordId            String
+  resourceId          String?
+  name                String
+  suggestedName       String?
+  category            String?
+  organizationStatus  String    @default("PENDING_VERIFICATION")
+  organizationReason  String?
+  duplicateGroupId    String?
+  duplicateConfidence String?
+  duplicateKind       String    @default("none")
+  attempts            Int       @default(0)
+  publishState        String    @default("held")
+  reviewState         String    @default("unreviewed")
+  resolvedAt          DateTime?
+  resolvedBy          String?
+  candidateJson       Json?
+  evidenceJson        Json?
+  flagsJson           Json?
+  viabilityJson       Json?
+  sourceJson          Json?
+  errorsJson          Json?
+  checkedAt           DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  run      VerificationRun     @relation(fields: [runId], references: [id], onDelete: Cascade)
+  resource Resource?           @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  issues   VerificationIssue[]
+
+  @@unique([runId, recordId])
+  @@index([organizationStatus])
+  @@index([publishState])
+  @@index([reviewState])
+  @@index([resourceId])
+  @@index([checkedAt])
+}
+
+model VerificationIssue {
+  id             String    @id @default(cuid())
+  resultId       String
+  field          String
+  code           String
+  severity       String
+  currentValue   String?
+  suggestedValue String?
+  evidenceJson   Json?
+  reviewState    String    @default("unresolved")
+  resolvedAt     DateTime?
+  resolvedBy     String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  result VerificationResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@index([resultId])
+  @@index([severity])
+  @@index([reviewState])
+}
+
+
+model ResourceSnapshot {
+  id          String   @id @default(cuid())
+  actor       String
+  reason      String
+  trigger     String   @default("manual")
+  rowCount    Int
+  datasetHash String?
+  dataJson    Json
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([trigger])
+}
+
+model SiteCopyRevision {
+  id          String   @id @default(cuid())
+  actor       String
+  status      String   @default("draft")
+  contentJson Json
+  createdAt   DateTime @default(now())
+  publishedAt DateTime?
+
+  @@index([status, createdAt])
+  @@index([publishedAt])
+}
+
+// Admin-written updates shown publicly at /blog.
+model BlogPost {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  title        String
+  subtitle     String?
+  body         String
+  coverMediaId String?
+  accent       String    @default("brand")
+  font         String    @default("sans")
+  tags         String    @default("")
+  status       String    @default("draft")
+  publishedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model BlogMedia {
+  id        String   @id @default(cuid())
+  filename  String
+  mime      String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
